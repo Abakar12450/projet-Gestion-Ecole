@@ -1,0 +1,116 @@
+/* Importation d'une police Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Styles de base */
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  padding-top: 56px; /* Ajustez cette valeur si votre navbar a une hauteur différente */
+}
+
+/* Sections */
+section {
+  padding: 80px 0;
+}
+
+/* Carrousel */
+.carousel-section {
+  position: relative;
+  height: 100vh;
+}
+
+.carousel-inner, .carousel-item, .carousel-item img {
+  height: 100vh;
+  object-fit: cover;
+}
+
+.carousel-caption {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.carousel-caption h1, .carousel-caption p {
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.carousel-caption h1 {
+  font-size: 3rem;
+}
+
+@media (min-width: 768px) {
+  .carousel-caption h1 {
+    font-size: 4.5rem;
+  }
+}
+
+/* Animations avec Animate.css */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate__fadeInUp {
+  animation-name: fadeInUp;
+  animation-duration: 1s;
+}
+
+/* Section À Propos */
+.about-section img {
+  border-radius: 1rem;
+}
+
+/* Section Formations */
+.courses-section {
+  background-color: #f8f9fa;
+}
+
+.course-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 1rem;
+}
+
+.course-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.course-card img {
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Section Contact */
+.contact-section {
+  background-color: var(--bs-dark);
+}
+
+/* Pied de page */
+.footer {
+  background-color: var(--bs-primary) !important;
+  color: white;
+}
+
+.footer .bi {
+  font-size: 1.5rem;
+  transition: color 0.3s;
+}
+
+.footer .bi:hover {
+  color: var(--bs-secondary);
+}

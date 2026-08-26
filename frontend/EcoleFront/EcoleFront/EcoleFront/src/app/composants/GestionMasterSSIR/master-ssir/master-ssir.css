@@ -1,0 +1,55 @@
+/* General Styling */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* Header Section */
+.header {
+  height: 80vh; /* Adjust as needed */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1770&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+/* Navigation Bar */
+.navbar-brand i {
+  font-size: 1.5rem;
+}
+
+/* Custom Card & Box Styles */
+.outlet-card, .list-group-item {
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  border-radius: 0.75rem;
+}
+
+.outlet-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.list-group-item {
+  background-color: transparent;
+  border-left: 3px solid transparent;
+}
+
+.list-group-item:hover {
+  background-color: #f1f1f1;
+  border-left-color: #ffc107; /* Highlight with a warning color */
+}
+
+/* Call to Action Buttons */
+.btn-warning {
+  background-color: #ffc107;
+  border-color: #ffc107;
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-warning:hover {
+  background-color: #e0a800;
+  border-color: #d39e00;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}

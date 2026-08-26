@@ -1,0 +1,64 @@
+/* Import des polices Google Fonts si nécessaire */
+/* @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap'); */
+
+/* Styles généraux */
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Header Section */
+.header {
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 8rem 0;
+  height: 100vh; /* Rendre le header pleine hauteur */
+  display: flex;
+  align-items: center; /* Centrer verticalement le contenu */
+}
+
+/* Icon Boxes for "Points Forts" section */
+.icon-box {
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+.icon-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Outlet Cards for "Débouchés" section */
+.outlet-card {
+  background-color: #e9ecef;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+.outlet-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Navbar */
+.navbar {
+  transition: background-color 0.3s ease;
+}
+#training-program ul.list-group-item {
+  font-size: 1rem;
+  border: none;
+  border-bottom: 1px solid #dee2e6;
+  padding-left: 1.25rem;
+}
+
+#training-program ul.list-group-item:last-child {
+  border-bottom: none;
+}
+
+#training-program h3 {
+  font-weight: 600;
+}

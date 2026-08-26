@@ -1,0 +1,111 @@
+<div class="container">
+  <!-- En-tête avec titre et boutons d'action -->
+  <div class="header">
+    <h1>Liste des Étudiants</h1>
+    <div class="actions">
+      <button class="btn btn-primary" (click)="addEtudiant()">
+        <i class="fas fa-plus"></i> Ajouter un étudiant
+      </button>
+      <button class="btn btn-success" (click)="exportToExcel()">
+        <i class="fas fa-file-excel"></i> Excel
+      </button>
+      <button class="btn btn-danger" (click)="exportToPDF()">
+        <i class="fas fa-file-pdf"></i> PDF
+      </button>
+      <button class="btn btn-secondary" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i> Déconnexion
+      </button>
+    </div>
+  </div>
+
+  <!-- Filtres de recherche -->
+  <div class="filters">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input 
+        type="text" 
+        placeholder="Rechercher par nom, prénom ou email..." 
+        [(ngModel)]="searchTerm" 
+        (input)="onSearchChange()"
+      >
+    </div>
+    
+    <div class="select-filters">
+      <select [(ngModel)]="selectedFiliere" (change)="onFiliereChange()">
+        <option value="">Toutes les filières</option>
+        <option *ngFor="let filiere of filieres" [value]="filiere">{{ filiere }}</option>
+      </select>
+      
+      <select [(ngModel)]="selectedNiveau" (change)="onNiveauChange()">
+        <option value="">Tous les niveaux</option>
+        <option *ngFor="let niveau of niveaux" [value]="niveau">{{ niveau }}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Statistiques -->
+  <div class="stats">
+    <div class="stat-card">
+      <h3>Total</h3>
+      <p>{{ getTotalEtudiants() }}</p>
+    </div>
+    
+    <div class="stat-card" *ngFor="let filiere of filieres">
+      <h3>{{ filiere }}</h3>
+      <p>{{ getEtudiantsByFiliere(filiere) }}</p>
+    </div>
+    
+    <div class="stat-card" *ngFor="let niveau of niveaux">
+      <h3>{{ niveau }}</h3>
+      <p>{{ getEtudiantsByNiveau(niveau) }}</p>
+    </div>
+  </div>
+
+  <!-- Tableau des étudiants -->
+  <div class="table-container">
+    <div *ngIf="isLoading" class="loading">
+      <i class="fas fa-spinner fa-spin"></i> Chargement des étudiants...
+    </div>
+    
+    <div *ngIf="!isLoading && errorMessage" class="error">
+      {{ errorMessage }}
+    </div>
+    
+    <div *ngIf="!isLoading && filteredEtudiants.length === 0" class="no-data">
+      Aucun étudiant trouvé.
+    </div>
+    
+    <table *ngIf="!isLoading && filteredEtudiants.length > 0">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Email</th>
+          <th>Filière</th>
+          <th>Niveau</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let etudiant of filteredEtudiants">
+          <td>{{ etudiant.nom }}</td>
+          <td>{{ etudiant.prenom }}</td>
+          <td>{{ etudiant.email }}</td>
+          <td>{{ etudiant.filiere }}</td>
+          <td>{{ etudiant.niveau }}</td>
+          <td class="actions-cell">
+            <button class="btn btn-info" (click)="viewDetails(etudiant)">
+              <i class="fas fa-eye"></i> Détails
+            </button>
+            <button class="btn btn-warning" (click)="editEtudiant(etudiant)">
+              <i class="fas fa-edit"></i> Modifier
+            </button>
+            <button class="btn btn-danger" (click)="deleteEtudiant(etudiant)">
+              <i class="fas fa-trash"></i> Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

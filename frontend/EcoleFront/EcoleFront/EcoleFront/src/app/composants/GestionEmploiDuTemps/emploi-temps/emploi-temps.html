@@ -1,0 +1,157 @@
+<div class="container mt-4">
+  <h2 class="text-primary mb-4">Gestion des Emplois du Temps</h2>
+
+  <!-- Messages d'alerte -->
+  <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show">
+    <strong>Erreur!</strong> {{ errorMessage }}
+    <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+  </div>
+  <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show">
+    <strong>Succès!</strong> {{ successMessage }}
+    <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+  </div>
+
+  <!-- Indicateur de chargement -->
+  <div *ngIf="isLoading" class="d-flex justify-content-center my-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+    <span class="ms-2">Chargement des données...</span>
+  </div>
+
+  <!-- Formulaire -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+      <i class="fas fa-calendar-plus me-2"></i>
+      {{ isEditing ? 'Modifier l\'emploi du temps' : 'Ajouter un nouvel emploi du temps' }}
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="onSubmit()" #emploiForm="ngForm">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label for="jour" class="form-label">Jour:</label>
+            <select class="form-select" id="jour" name="jour" 
+                    [(ngModel)]="selectedEmploi.jour" required>
+              <option value="">Sélectionner un jour</option>
+              <option *ngFor="let jour of joursSemaine" [value]="jour">{{ jour }}</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label for="heureDebut" class="form-label">Heure de début:</label>
+            <input type="time" class="form-control" id="heureDebut" name="heureDebut" 
+                   [(ngModel)]="selectedEmploi.heureDebut" required>
+          </div>
+          <div class="col-md-3">
+            <label for="heureFin" class="form-label">Heure de fin:</label>
+            <input type="time" class="form-control" id="heureFin" name="heureFin" 
+                   [(ngModel)]="selectedEmploi.heureFin" required>
+          </div>
+          <div class="col-md-3">
+            <label for="utilisateurId" class="form-label">ID Utilisateur:</label>
+            <input type="number" class="form-control" id="utilisateurId" name="utilisateurId" 
+                   [(ngModel)]="selectedEmploi.utilisateurId" required min="1">
+          </div>
+          <div class="col-md-4">
+            <label for="matiereId" class="form-label">ID Matière:</label>
+            <input type="number" class="form-control" id="matiereId" name="matiereId" 
+                   [(ngModel)]="selectedEmploi.matiereId" required min="1">
+          </div>
+          <div class="col-md-4">
+            <label for="groupeId" class="form-label">ID Groupe:</label>
+            <input type="number" class="form-control" id="groupeId" name="groupeId" 
+                   [(ngModel)]="selectedEmploi.groupeId" required min="1">
+          </div>
+        </div>
+        
+        <div *ngIf="!isHeureValide()" class="alert alert-warning mt-3">
+          <i class="fas fa-exclamation-triangle me-2"></i>
+          L'heure de début doit être antérieure à l'heure de fin.
+        </div>
+        
+        <div class="mt-4">
+          <button type="submit" class="btn btn-primary me-2" 
+                  [disabled]="!emploiForm.form.valid || !isHeureValide()">
+            <i class="fas" [class.fa-save]="isEditing" [class.fa-plus]="!isEditing"></i>
+            {{ isEditing ? ' Modifier' : ' Ajouter' }}
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="resetForm()" 
+                  *ngIf="isEditing">
+            <i class="fas fa-times me-1"></i> Annuler
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Liste des emplois du temps -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-light">
+      <div class="d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-list me-2"></i>Liste des emplois du temps</span>
+        <button class="btn btn-sm btn-outline-primary" (click)="loadEmploisTemps()">
+          <i class="fas fa-sync-alt me-1"></i> Actualiser
+        </button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div *ngIf="emploisTemps.length === 0 && !isLoading" class="text-center py-4">
+        <i class="fas fa-calendar-times text-muted" style="font-size: 3rem;"></i>
+        <p class="mt-3 text-muted">Aucun emploi du temps trouvé</p>
+        <button class="btn btn-primary mt-2" (click)="resetForm()">
+          <i class="fas fa-plus me-1"></i> Ajouter le premier emploi
+        </button>
+      </div>
+      
+      <div class="table-responsive" *ngIf="emploisTemps.length > 0">
+        <table class="table table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>Jour</th>
+              <th>Heure début</th>
+              <th>Heure fin</th>
+              <th>Utilisateur</th>
+              <th>Matière</th>
+              <th>Groupe</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let emploi of emploisTemps">
+              <td><span class="badge bg-info">{{ emploi.jour }}</span></td>
+              <td>{{ emploi.heureDebut }}</td>
+              <td>{{ emploi.heureFin }}</td>
+              <td>{{ emploi.utilisateurNom || 'N/A' }}</td>
+              <td>{{ emploi.matiereNom || 'N/A' }}</td>
+              <td>{{ emploi.groupeNom || 'N/A' }}</td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button class="btn btn-outline-warning btn-sm" 
+                          (click)="editEmploiTemps(emploi)" title="Modifier">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-outline-danger btn-sm" 
+                          (click)="deleteEmploiTemps(emploi.id!)" title="Supprimer">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Instructions pour résoudre l'erreur 404 -->
+<div class="container mt-5" *ngIf="errorMessage && errorMessage.includes('404')">
+  <div class="alert alert-info">
+    <h5><i class="fas fa-info-circle me-2"></i>Résolution de l'erreur 404</h5>
+    <p>L'erreur 404 signifie que l'application ne trouve pas la ressource demandée. Voici quelques vérifications :</p>
+    <ol>
+      <li>Vérifiez que votre serveur backend est en cours d'exécution</li>
+      <li>Assurez-vous que les endpoints API sont corrects dans votre service</li>
+      <li>Vérifiez la configuration CORS sur votre serveur</li>
+    </ol>
+  </div>
+</div>

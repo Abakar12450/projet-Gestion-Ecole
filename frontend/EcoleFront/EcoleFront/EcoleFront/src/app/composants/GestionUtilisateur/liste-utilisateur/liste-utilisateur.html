@@ -1,0 +1,88 @@
+<!-- liste-utilisateur.component.html -->
+<div class="container mt-4">
+  <!-- En-tête avec recherche et bouton d'ajout -->
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="bi bi-search"></i>
+        </span>
+        <input type="text" class="form-control" placeholder="Rechercher par nom..." 
+               [(ngModel)]="nomRecherche" (input)="filtrerUtilisateurs()">
+      </div>
+    </div>
+    <div class="col-md-4 text-end">
+      <button class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Ajouter
+      </button>
+    </div>
+  </div>
+
+  <!-- Liste des utilisateurs en cartes -->
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let utilisateur of utilisateursFiltres">
+      <div class="card h-100">
+        <!-- Photo de profil -->
+        <div class="card-img-top-container bg-light">
+          <img [src]="pathimage + utilisateur.fileName" class="card-img-top" 
+               alt="{{ utilisateur.prenom }} {{ utilisateur.nom }}"
+              >
+        </div>
+        
+        <div class="card-body">
+          <h5 class="card-title">{{ utilisateur.prenom }} {{ utilisateur.nom }}</h5>
+          
+          <div class="user-attribute">
+            <i class="bi bi-briefcase"></i>
+            <span class="ms-2">{{ utilisateur.specialite }}</span>
+          </div>
+          
+          <div class="user-attribute">
+            <i class="bi bi-geo-alt"></i>
+            <span class="ms-2">{{ utilisateur.adresse }}</span>
+          </div>
+          
+          <div class="user-attribute">
+            <i class="bi bi-clock-history"></i>
+            <span class="ms-2">Expérience: {{ utilisateur.experience }} ans</span>
+          </div>
+          
+          <div class="user-attribute">
+            <i class="bi bi-calendar-event"></i>
+            <span class="ms-2">Inscrit le: {{ utilisateur.dateInscription  }}</span>
+          </div>
+        </div>
+        
+        <div class="card-footer d-flex justify-content-between">
+          <button class="btn btn-outline-primary btn-sm" (click)="selectionnerUtilisateur(utilisateur)">
+            <i class="bi bi-pencil"></i> Modifier
+          </button>
+          <button class="btn btn-outline-danger btn-sm" (click)="supprimerUtilisateur(utilisateur.id || '')">
+            <i class="bi bi-trash"></i> Supprimer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de modification -->
+  <div *ngIf="utilisateurSelectionne" class="modal fade show d-block" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Modifier l'utilisateur</h5>
+          <button type="button" class="btn-close" (click)="annulerModification()"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Formulaire de modification ici -->
+          <p>Formulaire de modification à implémenter...</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="annulerModification()">Annuler</button>
+          <button type="button" class="btn btn-primary" (click)="modifierUtilisateur()">Enregistrer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="utilisateurSelectionne" class="modal-backdrop fade show"></div>
+</div>

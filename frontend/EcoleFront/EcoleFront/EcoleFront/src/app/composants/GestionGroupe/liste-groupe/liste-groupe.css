@@ -1,0 +1,165 @@
+/* Styles personnalisés pour compléter Bootstrap */
+.card {
+  border: none;
+  border-radius: 0.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.card-header {
+  border-radius: 0.75rem 0.75rem 0 0 !important;
+  font-weight: 600;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table th {
+  border-top: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #2c3e50, #34495e);
+  color: white;
+}
+
+.table td {
+  vertical-align: middle;
+  padding: 1rem 0.75rem;
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(13, 110, 253, 0.08);
+  transform: scale(1.01);
+  transition: all 0.2s ease;
+}
+
+.badge {
+  font-size: 0.8em;
+  padding: 0.5em 0.75em;
+  border-radius: 0.5rem;
+}
+
+.btn {
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.875rem;
+}
+
+/* Animation pour le modal */
+.modal-content {
+  animation: slideDown 0.3s ease;
+  border-radius: 1rem;
+  border: none;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Form styles */
+.form-control {
+  border-radius: 0.5rem;
+  border: 2px solid #e9ecef;
+  padding: 0.75rem 1rem;
+  transition: all 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Alert styles */
+.alert {
+  border-radius: 0.75rem;
+  border: none;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+/* Loading spinner */
+.spinner-border {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-width: 0.2em;
+}
+
+/* Badge colors */
+.badge.bg-info {
+  background: linear-gradient(45deg, #0dcaf0, #0aa2c0) !important;
+  color: white !important;
+}
+
+.badge.bg-secondary {
+  background: linear-gradient(45deg, #6c757d, #5a6268) !important;
+}
+
+.badge.bg-warning {
+  background: linear-gradient(45deg, #ffc107, #e0a800) !important;
+  color: #000 !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .container-fluid {
+    padding: 1rem;
+  }
+  
+  .table-responsive {
+    font-size: 0.875rem;
+  }
+  
+  .btn-group .btn {
+    margin-bottom: 0.25rem;
+  }
+  
+  .modal-dialog {
+    margin: 1rem;
+  }
+  
+  .card-body {
+    padding: 1rem;
+  }
+}
+
+/* Custom hover effects */
+.btn-outline-warning:hover {
+  background: linear-gradient(45deg, #ffc107, #e0a800);
+  border-color: #ffc107;
+  color: #000;
+}
+
+.btn-outline-danger:hover {
+  background: linear-gradient(45deg, #dc3545, #c82333);
+  border-color: #dc3545;
+  color: white;
+}
+
+/* Focus states for accessibility */
+.btn:focus,
+.form-control:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}

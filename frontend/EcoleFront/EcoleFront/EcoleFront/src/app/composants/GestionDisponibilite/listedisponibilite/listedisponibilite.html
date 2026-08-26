@@ -1,0 +1,157 @@
+<p>listedisponibilite works!</p>
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Gestion des Disponibilités</h2>
+
+  <!-- Formulaire d'ajout -->
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+      <h5>Ajouter une Disponibilité</h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-3">
+          <label class="form-label">Date Début</label>
+          <input type="datetime-local" class="form-control" 
+                 [(ngModel)]="nouvelleDisponibilite.dateDebut"
+                 [value]="formatDateForInput(nouvelleDisponibilite.dateDebut)">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Date Fin</label>
+          <input type="datetime-local" class="form-control" 
+                 [(ngModel)]="nouvelleDisponibilite.dateFin"
+                 [value]="formatDateForInput(nouvelleDisponibilite.dateFin)">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Statut</label>
+          <select class="form-select" [(ngModel)]="nouvelleDisponibilite.statut">
+            <option value="Disponible">Disponible</option>
+            <option value="Indisponible">Indisponible</option>
+            <option value="Occupé">Occupé</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">ID Utilisateur</label>
+          <input type="number" class="form-control" [(ngModel)]="nouvelleDisponibilite.utilisateurId">
+        </div>
+      </div>
+      <button class="btn btn-success mt-3" (click)="ajouterDisponibilite()">
+        Ajouter Disponibilité
+      </button>
+    </div>
+  </div>
+
+  <!-- Recherche -->
+  <div class="card mb-4">
+    <div class="card-header bg-info text-white">
+      <h5>Rechercher par Statut</h5>
+    </div>
+    <div class="card-body">
+      <div class="input-group">
+        <input type="text" class="form-control" placeholder="Entrez un statut..." 
+               [(ngModel)]="termeRecherche">
+        <button class="btn btn-outline-primary" (click)="rechercherParStatut()">
+          Rechercher
+        </button>
+        <button class="btn btn-outline-secondary" (click)="chargerDisponibilites()">
+          Réinitialiser
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tableau des disponibilités -->
+  <div class="card">
+    <div class="card-header bg-dark text-white">
+      <h5>Liste des Disponibilités</h5>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Date Début</th>
+              <th>Date Fin</th>
+              <th>Statut</th>
+              <th>ID Utilisateur</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let dispo of disponibilites">
+              <td>{{ dispo.id }}</td>
+              <td>{{ formatDisplayDate(dispo.dateDebut) }}</td>
+              <td>{{ formatDisplayDate(dispo.dateFin) }}</td>
+              <td>
+                <span class="badge" 
+                      [ngClass]="{
+                        'bg-success': dispo.statut === 'Disponible',
+                        'bg-danger': dispo.statut === 'Indisponible',
+                        'bg-warning': dispo.statut === 'Occupé'
+                      }">
+                  {{ dispo.statut }}
+                </span>
+              </td>
+              <td>{{ dispo.utilisateurId }}</td>
+              <td>
+                <button class="btn btn-warning btn-sm me-2" 
+                        (click)="editerDisponibilite(dispo)">
+                  ✏️
+                </button>
+                <button class="btn btn-danger btn-sm" 
+                        (click)="supprimerDisponibilite(dispo.id!)">
+                  🗑️
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal d'édition -->
+  <div *ngIf="disponibiliteEnEdition" class="modal fade show d-block" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-warning">
+          <h5 class="modal-title">Modifier la Disponibilité</h5>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Date Début</label>
+            <input type="datetime-local" class="form-control" 
+                   [(ngModel)]="disponibiliteEnEdition.dateDebut"
+                   [value]="formatDateForInput(disponibiliteEnEdition.dateDebut)">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Date Fin</label>
+            <input type="datetime-local" class="form-control" 
+                   [(ngModel)]="disponibiliteEnEdition.dateFin"
+                   [value]="formatDateForInput(disponibiliteEnEdition.dateFin)">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Statut</label>
+            <select class="form-select" [(ngModel)]="disponibiliteEnEdition.statut">
+              <option value="Disponible">Disponible</option>
+              <option value="Indisponible">Indisponible</option>
+              <option value="Occupé">Occupé</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">ID Utilisateur</label>
+            <input type="number" class="form-control" [(ngModel)]="disponibiliteEnEdition.utilisateurId">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="annulerEdition()">
+            Annuler
+          </button>
+          <button type="button" class="btn btn-primary" (click)="mettreAJourDisponibilite()">
+            Enregistrer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

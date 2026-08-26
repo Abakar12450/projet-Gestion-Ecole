@@ -1,0 +1,132 @@
+<div class="container mt-4">
+  <h2>Gestion des Événements du Calendrier</h2>
+
+  <!-- Formulaire d'ajout -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <h5>Ajouter un nouvel événement</h5>
+    </div>
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Titre *" 
+                 [(ngModel)]="nouveauCalendrier.titre" required>
+        </div>
+        <div class="col-md-2">
+          <input type="datetime-local" class="form-control" 
+                 [(ngModel)]="nouveauCalendrier.dateDebut">
+        </div>
+        <div class="col-md-2">
+          <input type="datetime-local" class="form-control" 
+                 [(ngModel)]="nouveauCalendrier.dateFin">
+        </div>
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Description" 
+                 [(ngModel)]="nouveauCalendrier.description">
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-primary w-100" (click)="ajouterCalendrier()">
+            Ajouter
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barre de recherche -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <div class="input-group">
+        <input type="text" class="form-control" placeholder="Rechercher par titre..." 
+               [(ngModel)]="termeRecherche" (keyup.enter)="rechercherParTitre()">
+        <button class="btn btn-outline-secondary" (click)="rechercherParTitre()">
+          🔍 Rechercher
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tableau des événements -->
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>Titre</th>
+          <th>Date Début</th>
+          <th>Date Fin</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let calendrier of calendriers">
+          <td>{{ calendrier.titre }}</td>
+          <td>{{ formatDisplayDate(calendrier.dateDebut) }}</td>
+          <td>{{ formatDisplayDate(calendrier.dateFin) }}</td>
+          <td>{{ calendrier.description }}</td>
+          <td>
+            <div class="btn-group">
+              <button class="btn btn-warning btn-sm me-1" 
+                      (click)="editerCalendrier(calendrier)">
+                ✏️
+              </button>
+              <button class="btn btn-danger btn-sm" 
+                      (click)="supprimerCalendrier(calendrier.id)">
+                🗑️
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="calendriers.length === 0">
+          <td colspan="5" class="text-center text-muted py-4">
+            Aucun événement trouvé
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal d'édition -->
+  <div class="modal fade" id="editModal" #editModal tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">Modifier l'événement</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" *ngIf="calendrierEnEdition">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Titre *</label>
+              <input type="text" class="form-control" 
+                     [(ngModel)]="calendrierEnEdition.titre" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Date Début</label>
+              <input type="datetime-local" class="form-control" 
+                     [(ngModel)]="calendrierEnEdition.dateDebut">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Date Fin</label>
+              <input type="datetime-local" class="form-control" 
+                     [(ngModel)]="calendrierEnEdition.dateFin">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" rows="3"
+                        [(ngModel)]="calendrierEnEdition.description"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Annuler
+          </button>
+          <button type="button" class="btn btn-primary" (click)="mettreAJourCalendrier()">
+            Enregistrer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

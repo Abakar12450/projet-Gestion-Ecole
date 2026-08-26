@@ -1,0 +1,227 @@
+<div class="container-fluid py-4">
+  <!-- Messages d'alerte -->
+  <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    {{ errorMessage }}
+    <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    {{ successMessage }}
+    <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+  </div>
+
+  <!-- Section d'ajout de matière -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="card-title mb-0">
+        <i class="bi bi-plus-circle me-2"></i>Ajouter une nouvelle matière
+      </h5>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="onSubmit()" #matiereForm="ngForm">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="nom" class="form-label">Nom de la matière *</label>
+            <input type="text" class="form-control" id="nom" name="nom" 
+                   [(ngModel)]="nouvelleMatiere.nom" required
+                   placeholder="Ex: Mathématiques">
+          </div>
+
+          <div class="col-md-6">
+            <label for="specialiteId" class="form-label">ID de la spécialité *</label>
+            <input type="number" class="form-control" id="specialiteId" name="specialiteId"
+                   [(ngModel)]="nouvelleMatiere.specialiteId" required
+                   placeholder="Ex: 1" min="1">
+          </div>
+
+          <div class="col-md-6">
+            <label for="chargeHoraire" class="form-label">Charge horaire (heures) *</label>
+            <input type="number" class="form-control" id="chargeHoraire" name="chargeHoraire"
+                   [(ngModel)]="nouvelleMatiere.chargeHoraire" required min="1"
+                   placeholder="Ex: 60">
+          </div>
+
+          <div class="col-12">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" name="description"
+                      [(ngModel)]="nouvelleMatiere.description" rows="3"
+                      placeholder="Description de la matière..."></textarea>
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary" [disabled]="!matiereForm.valid || loading">
+              <span *ngIf="!loading">
+                <i class="bi bi-plus-circle me-1"></i>Ajouter la matière
+              </span>
+              <span *ngIf="loading">
+                <i class="bi bi-arrow-repeat spinner-border spinner-border-sm me-1"></i>Ajout en cours...
+              </span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Section de recherche -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-light">
+      <h5 class="card-title mb-0">
+        <i class="bi bi-search me-2"></i>Rechercher des matières
+      </h5>
+    </div>
+    <div class="card-body">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-8">
+          <input type="text" class="form-control" [(ngModel)]="searchTerm" 
+                 (keyup.enter)="rechercherMatieres()" 
+                 placeholder="Rechercher par nom de matière...">
+        </div>
+        <div class="col-md-4">
+          <div class="d-flex gap-2">
+            <button (click)="rechercherMatieres()" class="btn btn-outline-primary">
+              <i class="bi bi-search me-1"></i>Rechercher
+            </button>
+            <button (click)="chargerToutesMatieres()" class="btn btn-outline-secondary">
+              <i class="bi bi-arrow-repeat me-1"></i>Actualiser
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section d'affichage des matières -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-light">
+      <h5 class="card-title mb-0">
+        <i class="bi bi-list-ul me-2"></i>Liste des matières
+        <span class="badge bg-primary ms-2">{{ matieres.length }}</span>
+      </h5>
+    </div>
+    <div class="card-body">
+      <!-- Loading -->
+      <div *ngIf="loading" class="text-center py-4">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+        <p class="mt-2 text-muted">Chargement des matières...</p>
+      </div>
+
+      <!-- Aucune donnée -->
+      <div *ngIf="!loading && matieres.length === 0" class="text-center py-4">
+        <i class="bi bi-inbox display-4 text-muted"></i>
+        <p class="text-muted mt-2">Aucune matière trouvée.</p>
+      </div>
+
+      <!-- Tableau des matières -->
+      <div *ngIf="!loading && matieres.length > 0" class="table-responsive">
+        <table class="table table-hover table-striped">
+          <thead class="table-dark">
+            <tr>
+              <th>Nom</th>
+              <th>Description</th>
+              <th>Charge horaire</th>
+              <th>Spécialité</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let matiere of matieres">
+              <td>
+                <strong class="text-primary">{{ matiere.nom }}</strong>
+                <br>
+                <small class="text-muted">ID: {{ matiere.id }}</small>
+              </td>
+              <td>{{ matiere.description || 'Aucune description' }}</td>
+              <td>
+                <span class="badge bg-info fs-6">{{ matiere.chargeHoraire }}h</span>
+              </td>
+              <td>
+                <span class="badge bg-secondary" *ngIf="matiere.specialiteNom">
+                  {{ matiere.specialiteNom }}
+                </span>
+                <span class="badge bg-warning text-dark" *ngIf="!matiere.specialiteNom">
+                  ID: {{ matiere.specialiteId }}
+                </span>
+              </td>
+              <td class="text-center">
+                <div class="btn-group" role="group">
+                  <button *ngIf="IsAdmmin()" (click)="ouvrirModification(matiere)" 
+                          class="btn btn-outline-warning btn-sm" 
+                          title="Modifier">
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button *ngIf="IsAdmmin()" (click)="supprimerMatiere(matiere.id)" 
+                          class="btn btn-outline-danger btn-sm"
+                          title="Supprimer">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de modification -->
+  <div *ngIf="matiereModifiee" class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5)">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-warning text-dark">
+          <h5 class="modal-title">
+            <i class="bi bi-pencil me-2"></i>Modifier la matière : {{ matiereModifiee.nom }}
+          </h5>
+          <button type="button" class="btn-close" (click)="annulerModification()"></button>
+        </div>
+        <div class="modal-body">
+          <form #modificationForm="ngForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nom de la matière *</label>
+                <input type="text" class="form-control" [(ngModel)]="matiereModifiee.nom" 
+                       name="modifNom" required>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">ID de la spécialité *</label>
+                <input type="number" class="form-control" [(ngModel)]="matiereModifiee.specialiteId"
+                       name="modifSpecialiteId" required min="1">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Charge horaire *</label>
+                <input type="number" class="form-control" [(ngModel)]="matiereModifiee.chargeHoraire"
+                       name="modifCharge" required min="1">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" [(ngModel)]="matiereModifiee.description"
+                          name="modifDescription" rows="3"></textarea>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="annulerModification()">
+            <i class="bi bi-x-circle me-1"></i>Annuler
+          </button>
+          <button type="button" class="btn btn-warning" (click)="soumettreModification()"
+                  [disabled]="!modificationForm.valid || loading">
+            <span *ngIf="!loading">
+              <i class="bi bi-check-circle me-1"></i>Modifier
+            </span>
+            <span *ngIf="loading">
+              <i class="bi bi-arrow-repeat spinner-border spinner-border-sm me-1"></i>Modification...
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

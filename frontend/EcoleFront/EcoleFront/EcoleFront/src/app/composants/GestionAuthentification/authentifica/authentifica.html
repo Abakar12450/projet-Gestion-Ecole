@@ -1,0 +1,135 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <!-- En-tête avec logo et titre -->
+    <div class="auth-header">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+      </div>
+      <h2>{{ isLoginMode ? 'Connexion' : 'Inscription' }}</h2>
+      <p>{{ isLoginMode ? 'Connectez-vous à votre compte' : 'Créez un nouveau compte' }}</p>
+    </div>
+
+    <!-- Messages d'erreur -->
+    <div *ngIf="errorMessage" class="error-message">
+      <i class="fas fa-exclamation-circle"></i>
+      {{ errorMessage }}
+    </div>
+
+    <!-- Message de succès -->
+    <div *ngIf="successMessage" class="success-message">
+      <i class="fas fa-check-circle"></i>
+      {{ successMessage }}
+      <p>Redirection vers la page d'accueil...</p>
+    </div>
+
+    <!-- Formulaire -->
+    <form [formGroup]="authForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <!-- Champs pour l'inscription -->
+      <div *ngIf="!isLoginMode" class="form-row">
+        <div class="form-group">
+          <label for="prenom">Prénom</label>
+          <input 
+            type="text" 
+            id="prenom" 
+            formControlName="prenom" 
+            placeholder="Votre prénom"
+            [class.invalid]="authForm.get('prenom')?.invalid && authForm.get('prenom')?.touched"
+          >
+          <div *ngIf="authForm.get('prenom')?.invalid && authForm.get('prenom')?.touched" class="validation-error">
+            Le prénom est requis
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="nom">Nom</label>
+          <input 
+            type="text" 
+            id="nom" 
+            formControlName="nom" 
+            placeholder="Votre nom"
+            [class.invalid]="authForm.get('nom')?.invalid && authForm.get('nom')?.touched"
+          >
+          <div *ngIf="authForm.get('nom')?.invalid && authForm.get('nom')?.touched" class="validation-error">
+            Le nom est requis
+          </div>
+        </div>
+      </div>
+
+      <!-- Champ email -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          formControlName="email" 
+          placeholder="Votre adresse email"
+          [class.invalid]="authForm.get('email')?.invalid && authForm.get('email')?.touched"
+        >
+        <div *ngIf="authForm.get('email')?.invalid && authForm.get('email')?.touched" class="validation-error">
+          <span *ngIf="authForm.get('email')?.errors?.['required']">L'email est requis</span>
+          <span *ngIf="authForm.get('email')?.errors?.['email']">Format d'email invalide</span>
+        </div>
+      </div>
+
+      <!-- Champ mot de passe -->
+      <div class="form-group">
+        <label for="motDePasse">Mot de passe</label>
+        <input 
+          type="password" 
+          id="motDePasse" 
+          formControlName="motDePasse" 
+          placeholder="Votre mot de passe"
+          [class.invalid]="authForm.get('motDePasse')?.invalid && authForm.get('motDePasse')?.touched"
+        >
+        <div *ngIf="authForm.get('motDePasse')?.invalid && authForm.get('motDePasse')?.touched" class="validation-error">
+          <span *ngIf="authForm.get('motDePasse')?.errors?.['required']">Le mot de passe est requis</span>
+          <span *ngIf="authForm.get('motDePasse')?.errors?.['minlength']">Le mot de passe doit contenir au moins 6 caractères</span>
+        </div>
+      </div>
+
+      <!-- Confirmation mot de passe (inscription seulement) -->
+      <div *ngIf="!isLoginMode" class="form-group">
+        <label for="confirmPassword">Confirmer le mot de passe</label>
+        <input 
+          type="password" 
+          id="confirmPassword" 
+          formControlName="confirmPassword" 
+          placeholder="Confirmez votre mot de passe"
+          [class.invalid]="authForm.get('confirmPassword')?.invalid && authForm.get('confirmPassword')?.touched"
+        >
+        <div *ngIf="authForm.get('confirmPassword')?.invalid && authForm.get('confirmPassword')?.touched" class="validation-error">
+          La confirmation du mot de passe est requise
+        </div>
+      </div>
+
+      <!-- Bouton de soumission -->
+      <button 
+        type="submit" 
+        class="submit-btn" 
+        [disabled]="authForm.invalid || isLoading"
+      >
+        <span *ngIf="!isLoading">
+          {{ isLoginMode ? 'Se connecter' : 'Créer un compte' }}
+        </span>
+        <span *ngIf="isLoading" class="loading-spinner">
+          <i class="fas fa-spinner fa-spin"></i> Traitement...
+        </span>
+      </button>
+    </form>
+
+    <!-- Lien pour changer de mode -->
+    <div class="auth-switch">
+      <p>
+        {{ isLoginMode ? 'Pas encore de compte ?' : 'Déjà un compte ?' }}
+        <a (click)="switchMode()" class="switch-link">
+          {{ isLoginMode ? 'Créer un compte' : 'Se connecter' }}
+        </a>
+      </p>
+    </div>
+
+    <!-- Informations supplémentaires -->
+    <div class="auth-footer">
+      <p>© 2023 Gestion des Étudiants. Tous droits réservés.</p>
+    </div>
+  </div>
+</div>

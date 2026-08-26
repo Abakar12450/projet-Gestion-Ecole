@@ -1,0 +1,91 @@
+/* Styles personnalisés */
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: #343a40;
+}
+
+/* En-tête */
+.masthead {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1770&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  min-height: 500px;
+}
+
+.masthead h1,
+.masthead p {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Navigation */
+.navbar {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Sections */
+.page-section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.section-heading {
+  font-size: 2.5rem;
+  color: #212529;
+}
+
+/* Boutons */
+.btn-xl {
+  padding: 1.25rem 2.25rem;
+  font-size: 1.1rem;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+  border-color: #004085;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Cartes et boîtes à icônes */
+.card {
+  border: none;
+  border-left: 5px solid;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card .card-title.text-primary {
+  border-left-color: #007bff;
+}
+.card .card-title.text-success {
+  border-left-color: #28a745;
+}
+.card .card-title.text-danger {
+  border-left-color: #dc3545;
+}
+.card .card-title.text-info {
+  border-left-color: #17a2b8;
+}
+
+.icon-box {
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.icon-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}

@@ -1,0 +1,241 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <!-- Logo -->
+    <div class="nav-logo" routerLink="/accueil">
+      <img src="./logo.jpg" alt="Logo École" class="logo-img">
+      <span class="logo-text">E-School</span>
+    </div>
+    
+    <!-- Menu principal -->
+    <ul class="nav-menu" [class.active]="isMenuOpen">
+      <!-- Accueil -->
+      <li class="nav-item">
+        <a routerLink="/accueil" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+          <i class="fas fa-home"></i> Accueil
+        </a>
+      </li>
+      
+      <!-- Dropdown Formation -->
+      <li class="nav-item dropdown" 
+          (mouseenter)="toggleAdminDropdownHover(true)" 
+          (mouseleave)="toggleAdminDropdownHover(false)">
+        <a class="nav-link dropdown-toggle" (click)="toggleAdminDropdown()">
+          <i class="fas fa-graduation-cap"></i> Formation
+          <i class="dropdown-arrow fas fa-chevron-down"></i>
+        </a>
+        <div class="dropdown-menu" [class.show]="adminDropdownOpen">
+          
+          <!-- BTS -->
+          <div class="dropdown-item-container"
+               (mouseenter)="toggleBtsDropdownHover(true)" 
+               (mouseleave)="toggleBtsDropdownHover(false)">
+            <a class="dropdown-item has-submenu" (click)="toggleBtsDropdown()">
+              <i class="fas fa-users"></i>
+              <span>BTS</span>
+              <i class="submenu-arrow fas fa-chevron-right"></i>
+            </a>
+            <div class="sub-menu" [class.show]="btsDropdownOpen">
+              <a routerLink="/liste-info" class="sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                <i class="fas fa-laptop-code"></i> Informatique de Gestion
+              </a>
+              <a routerLink="/liste-compta-finances" class="sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                <i class="fas fa-calculator"></i> Comptabilité Finance
+              </a>
+              <a routerLink="/marketing" class="sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                <i class="fas fa-bullhorn"></i> Marketing Multi-Média
+              </a>
+            </div>
+          </div>
+
+          <!-- PolyTechnique -->
+          <div class="dropdown-item-container"
+               (mouseenter)="toggleBtpDropdownHover(true)" 
+               (mouseleave)="toggleBtpDropdownHover(false)">
+            <a class="dropdown-item has-submenu" (click)="toggleBtpDropdown()">
+              <i class="fas fa-cogs"></i>
+              <span>PolyTechnique</span>
+              <i class="submenu-arrow fas fa-chevron-right"></i>
+            </a>
+            <div class="sub-menu" [class.show]="btpDropdownOpen">
+              
+              <!-- Licence PolyTechnique -->
+              <div class="dropdown-item-container"
+                   (mouseenter)="toggleLicenceBtpDropdownHover(true)" 
+                   (mouseleave)="toggleLicenceBtpDropdownHover(false)">
+                <a class="sub-menu-item has-submenu" (click)="toggleLicenceBtpDropdown()">
+                  <i class="fas fa-book-open"></i>
+                  <span>Licence</span>
+                  <i class="submenu-arrow fas fa-chevron-right"></i>
+                </a>
+                <div class="sub-sub-menu" [class.show]="licenceBtpDropdownOpen">
+                  <a routerLink="/licence-gl" class="sub-sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                    <i class="fas fa-code"></i> Génie Logiciel et SI
+                  </a>
+                  <a routerLink="/licence-ri" class="sub-sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                    <i class="fas fa-network-wired"></i> Ingénierie Réseaux et Systèmes
+                  </a>
+                  <a routerLink="/licence-bi" class="sub-sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                    <i class="fas fa-chart-line"></i> Business Intelligence
+                  </a>
+                </div>
+              </div>
+              
+              <!-- Master PolyTechnique -->
+              <div class="dropdown-item-container"
+                   (mouseenter)="toggleMasterBtpDropdownHover(true)" 
+                   (mouseleave)="toggleMasterBtpDropdownHover(false)">
+                <a class="sub-menu-item has-submenu" (click)="toggleMasterBtpDropdown()">
+                  <i class="fas fa-user-graduate"></i>
+                  <span>Master</span>
+                  <i class="submenu-arrow fas fa-chevron-right"></i>
+                </a>
+                <div class="sub-sub-menu" [class.show]="masterBtpDropdownOpen">
+                  <a routerLink="/master-bd" class="sub-sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                    <i class="fas fa-database"></i> Big Data
+                  </a>
+                  <a routerLink="/master-gl" class="sub-sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                    <i class="fas fa-cog"></i> Génie Logiciel
+                  </a>
+                  <a routerLink="/master-ssir" class="sub-sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                    <i class="fas fa-shield-alt"></i> Sécurité des Systèmes
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Business School -->
+          <div class="dropdown-item-container"
+               (mouseenter)="toggleLicenceDropdownHover(true)" 
+               (mouseleave)="toggleLicenceDropdownHover(false)">
+            <a class="dropdown-item has-submenu" (click)="toggleLicenceDropdown()">
+              <i class="fas fa-university"></i>
+              <span>Business School</span>
+              <i class="submenu-arrow fas fa-chevron-right"></i>
+            </a>
+            <div class="sub-menu" [class.show]="licenceDropdownOpen">
+              
+              <!-- Licence Business School -->
+              <div class="dropdown-item-container"
+                   (mouseenter)="toggleLicenceSubDropdownHover(true)" 
+                   (mouseleave)="toggleLicenceSubDropdownHover(false)">
+                <a class="sub-menu-item has-submenu" (click)="toggleLicenceSubDropdown()">
+                  <i class="fas fa-book-open"></i>
+                  <span>Licence</span>
+                  <i class="submenu-arrow fas fa-chevron-right"></i>
+                </a>
+                <div class="sub-sub-menu" [class.show]="licenceSubDropdownOpen">
+                  <a routerLink="/licence-comptabilite" class="sub-sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                    <i class="fas fa-balance-scale"></i> Comptabilité
+                  </a>
+                  <a routerLink="/licence-marketing" class="sub-sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                    <i class="fas fa-chart-bar"></i> Marketing
+                  </a>
+                  <a routerLink="/licence-finance" class="sub-sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                    <i class="fas fa-coins"></i> Finance
+                  </a>
+                </div>
+              </div>
+              
+              <!-- Master Business School -->
+              <div class="dropdown-item-container"
+                   (mouseenter)="toggleMasterSubDropdownHover(true)" 
+                   (mouseleave)="toggleMasterSubDropdownHover(false)">
+                <a class="sub-menu-item has-submenu" (click)="toggleMasterSubDropdown()">
+                  <i class="fas fa-user-graduate"></i>
+                  <span>Master</span>
+                  <i class="submenu-arrow fas fa-chevron-right"></i>
+                </a>
+                <div class="sub-sub-menu" [class.show]="masterSubDropdownOpen">
+                  <a routerLink="/master-comptabilite" class="sub-sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                    <i class="fas fa-calculator"></i> Comptabilité
+                  </a>
+                  <a routerLink="/marketing-digital" class="sub-sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                    <i class="fas fa-digital-tachograph"></i> Marketing Digital
+                  </a>
+                  <a routerLink="/management-projets" class="sub-sub-menu-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+                    <i class="fas fa-tasks"></i> Management de Projets
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+      
+      <!-- Admission -->
+      <li class="nav-item dropdown"
+          (mouseenter)="togglePlanningDropdownHover(true)" 
+          (mouseleave)="togglePlanningDropdownHover(false)">
+        <a class="nav-link dropdown-toggle" (click)="togglePlanningDropdown()">
+          <i class="fas fa-user-plus"></i> Admission
+          <i class="dropdown-arrow fas fa-chevron-down"></i>
+        </a>
+        <div class="dropdown-menu" [class.show]="planningDropdownOpen">
+          <a routerLink="/inscription" class="dropdown-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+            <i class="fas fa-edit"></i> Pré-inscription
+          </a>
+          <a routerLink="/admission-inter" class="dropdown-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+            <i class="fas fa-globe"></i> Admission Internationale
+          </a>
+          <a routerLink="/listedisponibilite" class="dropdown-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+            <i class="fas fa-briefcase"></i> Service des Stages
+          </a>
+        </div>
+      </li>
+
+      <!-- Vie Universitaire -->
+      <li class="nav-item">
+        <a routerLink="/vie-universitaire" class="nav-link" routerLinkActive="active" (click)="closeAllDropdowns()">
+          <i class="fas fa-university"></i> Vie Universitaire
+        </a>
+      </li>
+
+      <!-- Séparateur visuel -->
+      <li class="nav-separator"></li>
+      
+      <!-- Mode non connecté -->
+      <li class="nav-item" *ngIf="!isLoggedIn">
+        <a routerLink="/authentifica" class="nav-link nav-link-login" routerLinkActive="active">
+          <i class="fas fa-sign-in-alt"></i> Connexion
+        </a>
+      </li>
+      
+      <!-- Mode connecté -->
+      <li class="nav-item dropdown" *ngIf="isLoggedIn && currentUser"
+          (mouseenter)="toggleUserDropdownHover(true)" 
+          (mouseleave)="toggleUserDropdownHover(false)">
+        <a class="nav-link dropdown-toggle nav-link-user" (click)="toggleUserDropdown()">
+          <i class="fas fa-user-circle"></i>
+          <span class="user-email">{{ currentUser.email }}</span>
+          <i class="dropdown-arrow fas fa-chevron-down"></i>
+        </a>
+        <div class="dropdown-menu user-dropdown" [class.show]="userDropdownOpen">
+          <div class="user-info">
+            <strong>{{ currentUser.prenom }} {{ currentUser.nom }}</strong>
+            <small>{{ currentUser.email }}</small>
+            <small class="user-role">Rôle: {{ currentUser.role }}</small>
+          </div>
+          <div class="dropdown-divider"></div>
+          <a routerLink="/mon-profil" class="dropdown-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+            <i class="fas fa-user"></i> Mon Profil
+          </a>
+          <a routerLink="/mes-cours" class="dropdown-item" routerLinkActive="active" (click)="closeAllDropdowns()">
+            <i class="fas fa-book"></i> Mes Cours
+          </a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item logout-item" (click)="logout()">
+            <i class="fas fa-sign-out-alt"></i> Déconnexion
+          </a>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Menu mobile -->
+    <button class="nav-toggle" (click)="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>

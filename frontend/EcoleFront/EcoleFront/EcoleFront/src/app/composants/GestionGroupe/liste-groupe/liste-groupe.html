@@ -1,0 +1,212 @@
+<div class="container-fluid py-4">
+  <!-- Messages d'alerte -->
+  <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    {{ errorMessage }}
+    <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    {{ successMessage }}
+    <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+  </div>
+
+  <!-- Section d'ajout de groupe -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="card-title mb-0">
+        <i class="bi bi-plus-circle me-2"></i>Ajouter un nouveau groupe
+      </h5>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="onSubmit()" #groupeForm="ngForm">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="nom" class="form-label">Nom du groupe *</label>
+            <input type="text" class="form-control" id="nom" name="nom" 
+                   [(ngModel)]="nouveauGroupe.nom" required
+                   placeholder="Ex: Groupe A">
+          </div>
+
+          <div class="col-md-6">
+            <label for="capacite" class="form-label">Capacité *</label>
+            <input type="number" class="form-control" id="capacite" name="capacite"
+                   [(ngModel)]="nouveauGroupe.capacite" required min="1"
+                   placeholder="Ex: 30">
+          </div>
+
+          <div class="col-md-6">
+            <label for="formationId" class="form-label">ID de la formation *</label>
+            <input type="number" class="form-control" id="formationId" name="formationId"
+                   [(ngModel)]="nouveauGroupe.formationId" required min="1"
+                   placeholder="Ex: 1">
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary" [disabled]="!groupeForm.valid || loading">
+              <span *ngIf="!loading">
+                <i class="bi bi-plus-circle me-1"></i>Ajouter le groupe
+              </span>
+              <span *ngIf="loading">
+                <i class="bi bi-arrow-repeat spinner-border spinner-border-sm me-1"></i>Ajout en cours...
+              </span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Section de recherche -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-light">
+      <h5 class="card-title mb-0">
+        <i class="bi bi-search me-2"></i>Rechercher des groupes
+      </h5>
+    </div>
+    <div class="card-body">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-8">
+          <input type="text" class="form-control" [(ngModel)]="searchTerm" 
+                 (keyup.enter)="rechercherGroupes()" 
+                 placeholder="Rechercher par nom de groupe...">
+        </div>
+        <div class="col-md-4">
+          <div class="d-flex gap-2">
+            <button (click)="rechercherGroupes()" class="btn btn-outline-primary">
+              <i class="bi bi-search me-1"></i>Rechercher
+            </button>
+            <button (click)="chargerTousLesGroupes()" class="btn btn-outline-secondary">
+              <i class="bi bi-arrow-repeat me-1"></i>Actualiser
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section d'affichage des groupes -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-light">
+      <h5 class="card-title mb-0">
+        <i class="bi bi-people-fill me-2"></i>Liste des groupes
+        <span class="badge bg-primary ms-2">{{ groupes.length }}</span>
+      </h5>
+    </div>
+    <div class="card-body">
+      <!-- Loading -->
+      <div *ngIf="loading" class="text-center py-4">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+        <p class="mt-2 text-muted">Chargement des groupes...</p>
+      </div>
+
+      <!-- Aucune donnée -->
+      <div *ngIf="!loading && groupes.length === 0" class="text-center py-4">
+        <i class="bi bi-inbox display-4 text-muted"></i>
+        <p class="text-muted mt-2">Aucun groupe trouvé.</p>
+      </div>
+
+      <!-- Tableau des groupes -->
+      <div *ngIf="!loading && groupes.length > 0" class="table-responsive">
+        <table class="table table-hover table-striped">
+          <thead class="table-dark">
+            <tr>
+              <th>Nom</th>
+              <th>Capacité</th>
+              <th>Formation</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let groupe of groupes">
+              <td>
+                <strong class="text-primary">{{ groupe.nom }}</strong>
+                <br>
+                <small class="text-muted">ID: {{ groupe.id }}</small>
+              </td>
+              <td>
+                <span class="badge bg-info fs-6">{{ groupe.capacite }} étudiants</span>
+              </td>
+              <td>
+                <span class="badge bg-secondary" *ngIf="groupe.formationNom">
+                  {{ groupe.formationNom }}
+                </span>
+                <span class="badge bg-warning text-dark" *ngIf="!groupe.formationNom">
+                  ID: {{ groupe.formationId }}
+                </span>
+              </td>
+              <td class="text-center">
+                <div class="btn-group" role="group">
+                  <button (click)="ouvrirModification(groupe)" 
+                          class="btn btn-outline-warning btn-sm" 
+                          title="Modifier">
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button (click)="supprimerGroupe(groupe.id)" 
+                          class="btn btn-outline-danger btn-sm"
+                          title="Supprimer">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de modification -->
+  <div *ngIf="groupeModifie" class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5)">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-warning text-dark">
+          <h5 class="modal-title">
+            <i class="bi bi-pencil me-2"></i>Modifier le groupe : {{ groupeModifie.nom }}
+          </h5>
+          <button type="button" class="btn-close" (click)="annulerModification()"></button>
+        </div>
+        <div class="modal-body">
+          <form #modificationForm="ngForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nom du groupe *</label>
+                <input type="text" class="form-control" [(ngModel)]="groupeModifie.nom" 
+                       name="modifNom" required>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Capacité *</label>
+                <input type="number" class="form-control" [(ngModel)]="groupeModifie.capacite"
+                       name="modifCapacite" required min="1">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">ID de la formation *</label>
+                <input type="number" class="form-control" [(ngModel)]="groupeModifie.formationId"
+                       name="modifFormationId" required min="1">
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="annulerModification()">
+            <i class="bi bi-x-circle me-1"></i>Annuler
+          </button>
+          <button type="button" class="btn btn-warning" (click)="soumettreModification()"
+                  [disabled]="!modificationForm.valid || loading">
+            <span *ngIf="!loading">
+              <i class="bi bi-check-circle me-1"></i>Modifier
+            </span>
+            <span *ngIf="loading">
+              <i class="bi bi-arrow-repeat spinner-border spinner-border-sm me-1"></i>Modification...
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

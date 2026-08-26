@@ -1,0 +1,26 @@
+/* liste-utilisateur.component.css */
+.card-img-top-container {
+    height: 180px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-img-top {
+    object-fit: cover;
+    height: 100%;
+    width: auto;
+}
+
+.user-attribute {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.user-attribute i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}

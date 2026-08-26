@@ -1,0 +1,280 @@
+<div class="compta-finances-container">
+  <!-- Header Section -->
+  <header class="header text-center text-white">
+    <div class="container">
+      <h1 class="display-4 fw-bold">Département Comptabilité et Finance</h1>
+      <p class="lead mt-3">
+        BTS Comptabilité et Gestion (CG)
+      </p>
+      <a href="#about" class="btn btn-primary btn-lg mt-4">Découvrir le BTS CG</a>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="bi bi-graph-up-arrow me-2"></i>BTS CG
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#about">À Propos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#programs">Matières</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#outlets">Débouchés</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#formations">Formations</a> <!-- Nouvel onglet -->
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+    <p class="mt-3">Chargement des formations...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="alert alert-danger text-center m-4" role="alert">
+    {{ error }}
+  </div>
+
+  <!-- Content -->
+  <div *ngIf="!loading && !error">
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-white">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6 mb-4 mb-md-0">
+            <img
+              src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop"
+              class="img-fluid rounded shadow"
+              alt="Groupe d'étudiants en comptabilité et finance"
+            />
+          </div>
+          <div class="col-md-6">
+            <h2 class="display-5 fw-bold mb-3">
+              Le BTS CG : Le cœur financier des entreprises
+            </h2>
+            <p>
+              Le BTS Comptabilité et Gestion forme des professionnels capables de traduire des informations économiques en données financières. C'est le cursus idéal pour ceux qui aiment la rigueur, les chiffres et l'analyse.
+            </p>
+            <p>
+              Vous maîtriserez les outils numériques de gestion, la fiscalité, la comptabilité approfondie et les mécanismes de la finance d'entreprise.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formations Section -->
+    <section id="formations" class="py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center display-5 fw-bold mb-5">Nos Formations en Comptabilité</h2>
+        
+        <!-- Affichage des formations récupérées de l'API -->
+        <div class="row g-4">
+          <div *ngFor="let formation of formations" class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+              <img [src]="formation.imageUrl || 'https://via.placeholder.com/300x200'" class="card-img-top" [alt]="formation.nom" style="height: 200px; object-fit: cover;">
+              <div class="card-body">
+                <h5 class="card-title">{{ formation.nom }}</h5>
+                <p class="card-text">{{ formation.description }}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="badge bg-primary">{{ formation.type }}</span>
+                  <span class="text-muted">{{ formation.duree }} ans</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message si aucune formation -->
+        <div *ngIf="formations.length === 0" class="text-center py-5">
+          <p class="text-muted">Aucune formation disponible pour le moment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Section -->
+    <div class="container">
+      <header>
+        <h1>Programme BTS Comptabilité et Gestion (Tunisie)</h1>
+      </header>
+
+      <div class="semesters-row">
+        <section class="semester">
+          <h2>Semestre 1</h2>
+          <ul>
+            <li>Comptabilité Générale</li>
+            <li>Économie Générale</li>
+            <li>Droit Commercial</li>
+            <li>Mathématiques Appliquées à la Gestion</li>
+            <li>Informatique de Gestion</li>
+            <li>Communication Professionnelle</li>
+          </ul>
+        </section>
+
+        <section class="semester">
+          <h2>Semestre 2</h2>
+          <ul>
+            <li>Comptabilité Approfondie</li>
+            <li>Gestion Financière</li>
+            <li>Droit Fiscal</li>
+            <li>Économie d'Entreprise</li>
+            <li>Informatique Comptable</li>
+            <li>Langue Vivante (Français ou Anglais)</li>
+          </ul>
+        </section>
+
+        <section class="semester">
+          <h2>Semestre 3</h2>
+          <ul>
+            <li>Comptabilité Analytique</li>
+            <li>Gestion Budgétaire</li>
+            <li>Droit Social</li>
+            <li>Fiscalité des Entreprises</li>
+            <li>Audit Comptable</li>
+            <li>Langue Vivante (Français ou Anglais)</li>
+          </ul>
+        </section>
+
+        <section class="semester">
+          <h2>Semestre 4</h2>
+          <ul>
+            <li>Finance d'Entreprise</li>
+            <li>Contrôle de Gestion</li>
+            <li>Gestion des Ressources Humaines</li>
+            <li>Projet Professionnel et Stage</li>
+            <li>Techniques de Communication Professionnelle</li>
+            <li>Informatique Avancée (ERP, logiciels comptables)</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- Programs Section -->
+    <section id="programs" class="py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center display-5 fw-bold mb-5">
+          Matières Clés du BTS CG
+        </h2>
+        <div class="row g-4 text-center">
+          <div class="col-md-4">
+            <div class="card h-100 p-4 shadow-sm">
+              <i class="bi bi-calculator display-4 text-primary"></i>
+              <div class="card-body">
+                <h3 class="card-title h4 mt-3">Gestion comptable</h3>
+                <p class="card-text">
+                  Maîtrise des écritures, bilans et comptes de résultat.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 p-4 shadow-sm">
+              <i class="bi bi-bank display-4 text-success"></i>
+              <div class="card-body">
+                <h3 class="card-title h4 mt-3">Fiscalité et Droit</h3>
+                <p class="card-text">
+                  Compréhension des régimes fiscaux et du droit des sociétés.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 p-4 shadow-sm">
+              <i class="bi bi-cash-stack display-4 text-danger"></i>
+              <div class="card-body">
+                <h3 class="card-title h4 mt-3">Finance d'entreprise</h3>
+                <p class="card-text">
+                  Analyse financière et gestion des investissements.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outlets Section -->
+    <section id="outlets" class="py-5 bg-white">
+      <div class="container">
+        <h2 class="text-center display-5 fw-bold mb-5">Débouchés</h2>
+        <div class="row text-center g-4">
+          <div class="col-md-3">
+            <div class="outlet-card p-4 h-100">
+              <i class="bi bi-briefcase-fill display-4 text-info"></i>
+              <h3 class="h5 mt-3">Comptable</h3>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="outlet-card p-4 h-100">
+              <i class="bi bi-file-earmark-spreadsheet-fill display-4 text-info"></i>
+              <h3 class="h5 mt-3">Assistant de gestion</h3>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="outlet-card p-4 h-100">
+              <i class="bi bi-person-circle display-4 text-info"></i>
+              <h3 class="h5 mt-3">Collaborateur d'expert-comptable</h3>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="outlet-card p-4 h-100">
+              <i class="bi bi-building display-4 text-info"></i>
+              <h3 class="h5 mt-3">Gestionnaire de paie</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-light">
+      <div class="container text-center">
+        <h2 class="display-5 fw-bold mb-4">Nous Contacter</h2>
+        <p class="lead">
+          Intéressé(e) par le BTS CG ? Contactez notre secrétariat pour en savoir plus.
+        </p>
+        <a
+          href="mailto:contact@etablissement.fr"
+          class="btn btn-primary btn-lg mt-3"
+          ><i class="bi bi-envelope-fill me-2"></i>Envoyer un email</a
+        >
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-4 mt-5">
+    <div class="container">
+      <p class="mb-0">
+        &copy; 2024 Département Comptabilité et Finance. Tous droits réservés.
+      </p>
+    </div>
+  </footer>
+</div>

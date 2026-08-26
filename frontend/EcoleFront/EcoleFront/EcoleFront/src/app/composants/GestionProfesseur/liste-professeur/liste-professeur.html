@@ -1,0 +1,207 @@
+<div class="container mt-4">
+  <!-- En-tête -->
+  <div class="header">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h1><i class="fas fa-chalkboard-teacher me-2"></i>Gestion des Professeurs</h1>
+        <p class="lead">Interface de gestion du corps professoral</p>
+      </div>
+      <div>
+        <button class="btn btn-outline-secondary me-2" (click)="logout()">
+          <i class="fas fa-sign-out-alt me-1"></i> Déconnexion
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barre de recherche et boutons -->
+  <div class="search-section mb-4">
+    <div class="row">
+      <div class="col-md-8">
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-search"></i></span>
+          <input 
+            type="text" 
+            class="form-control" 
+            placeholder="Rechercher par nom, prénom ou email..." 
+            [(ngModel)]="searchTerm"
+            (input)="onSearchChange()">
+          <button class="btn btn-primary" (click)="onSearchChange()">Rechercher</button>
+        </div>
+      </div>
+      <div class="col-md-4 text-end">
+        <button class="btn btn-success me-2" (click)="addProfesseur()">
+          <i class="fas fa-plus me-1"></i> Nouveau Professeur
+        </button>
+        <div class="btn-group">
+          <button class="btn btn-outline-primary" (click)="exportToExcel()">
+            <i class="fas fa-file-excel me-1"></i> Excel
+          </button>
+          <button class="btn btn-outline-danger" (click)="exportToPDF()">
+            <i class="fas fa-file-pdf me-1"></i> PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filtres -->
+  <div class="filters mb-4">
+    <div class="row">
+      <div class="col-md-4">
+        <label class="form-label">Matière enseignée</label>
+        <select class="form-select" [(ngModel)]="selectedMatiere" (change)="onMatiereChange()">
+          <option [ngValue]="''">Toutes les matières</option>
+          <option *ngFor="let matiere of matieres" [value]="matiere">{{matiere}}</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Statut</label>
+        <select class="form-select" [(ngModel)]="selectedStatut" (change)="onStatutChange()">
+          <option [ngValue]="''">Tous les statuts</option>
+          <option *ngFor="let statut of statuts" [value]="statut">{{statut}}</option>
+        </select>
+      </div>
+      <div class="col-md-4 d-flex align-items-end">
+        <button class="btn btn-outline-secondary w-100" (click)="loadProfesseurs()">
+          <i class="fas fa-sync-alt me-1"></i> Actualiser
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistiques -->
+  <div class="stats-cards mb-4" *ngIf="!isLoading">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="stat-card">
+          <div class="stat-value">{{getTotalProfesseurs()}}</div>
+          <div class="stat-label">Total Professeurs</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card">
+          <div class="stat-value">{{getProfesseursByStatut('Permanent')}}</div>
+          <div class="stat-label">Permanents</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card">
+          <div class="stat-value">{{getProfesseursByStatut('Vacataire')}}</div>
+          <div class="stat-label">Vacataires</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card">
+          <div class="stat-value">{{getProfesseursByStatut('Contractuel')}}</div>
+          <div class="stat-label">Contractuels</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="text-center py-5" *ngIf="isLoading">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+    <p class="mt-3">Chargement des professeurs...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div class="alert alert-danger" *ngIf="errorMessage">
+    <i class="fas fa-exclamation-triangle me-2"></i> {{errorMessage}}
+  </div>
+
+  <!-- Liste des professeurs -->
+  <div class="professor-list" *ngIf="!isLoading && !errorMessage">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Liste des professeurs</h5>
+        <span class="badge bg-primary">{{filteredProfesseurs.length}} résultat(s)</span>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive" *ngIf="filteredProfesseurs.length > 0">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Nom & Prénom</th>
+                <th>Email</th>
+                <th>Téléphone</th>
+                <th>Matières</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let professeur of filteredProfesseurs">
+                <td>
+                  <div class="d-flex align-items-center">
+                    <div class="avatar me-3">{{getInitials(professeur.prenom + ' ' + professeur.nom)}}</div>
+                    <div>
+                      <div class="fw-bold">{{professeur.prenom}} {{professeur.nom}}</div>
+                      <small class="text-muted">ID: {{professeur.id}}</small>
+                    </div>
+                  </div>
+                </td>
+                <td>{{professeur.email}}</td>
+                <td>{{professeur.telephone || 'Non renseigné'}}</td>
+                <td>
+                  <span *ngIf="professeur.matieresEnseignees && professeur.matieresEnseignees.length > 0">
+                    <span class="badge bg-light text-dark me-1" *ngFor="let matiere of professeur.matieresEnseignees.slice(0, 2)">
+                      {{matiere}}
+                    </span>
+                    <span class="badge bg-secondary" *ngIf="professeur.matieresEnseignees.length > 2">
+                      +{{professeur.matieresEnseignees.length - 2}}
+                    </span>
+                  </span>
+                  <span *ngIf="!professeur.matieresEnseignees || professeur.matieresEnseignees.length === 0">
+                    <span class="badge bg-warning">Non assigné</span>
+                  </span>
+                </td>
+                <td>
+                  <span class="badge" [ngClass]="{
+                    'bg-success': professeur.statut === 'Permanent',
+                    'bg-info': professeur.statut === 'Vacataire',
+                    'bg-warning': professeur.statut === 'Contractuel'
+                  }">
+                    {{professeur.statut}}
+                  </span>
+                </td>
+                <td>
+                  <div class="btn-group">
+                    <button class="btn btn-sm btn-outline-primary" (click)="viewDetails(professeur)" title="Voir détails">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" (click)="editProfesseur(professeur)" title="Modifier">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-info" (click)="assignMatiere(professeur)" title="Assigner matière">
+                      <i class="fas fa-book"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-dark" (click)="viewEmploiDuTemps(professeur)" title="Emploi du temps">
+                      <i class="fas fa-calendar-alt"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" (click)="deleteProfesseur(professeur)" title="Supprimer">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Aucun résultat -->
+        <div class="text-center py-5" *ngIf="filteredProfesseurs.length === 0">
+          <i class="fas fa-search fa-3x text-muted mb-3"></i>
+          <h5>Aucun professeur trouvé</h5>
+          <p class="text-muted">Aucun résultat ne correspond à vos critères de recherche.</p>
+          <button class="btn btn-primary" (click)="searchTerm = ''; selectedMatiere = ''; selectedStatut = ''; filterProfesseurs()">
+            Réinitialiser les filtres
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
